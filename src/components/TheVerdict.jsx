@@ -1,4 +1,5 @@
 import React from 'react';
+import JuryBox from './JuryBox';
 import { motion } from 'framer-motion';
 
 const TheVerdict = ({ caseData, verdictData, onAccept }) => {
@@ -73,15 +74,23 @@ const TheVerdict = ({ caseData, verdictData, onAccept }) => {
                         ))}
                     </ul>
                 </section>
+
+                {/* 陪审团区域 */}
+                <JuryBox
+                    juryData={verdict.jury}
+                    partyAName={caseData?.partyA?.name || "甲方"}
+                    partyBName={caseData?.partyB?.name || "乙方"}
+                />
             </div>
 
+            {/* 接受判决按钮 */}
             <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={onAccept}
                 className="w-full py-4 bg-cat-success text-white rounded-2xl font-bold text-lg shadow-lg hover:bg-green-600 transition-colors mt-6"
             >
-                🤝 接受判决 & 开始修复 (Accept & Heal)
+                🤝 接受判决 &开始修复 (Accept & Heal)
             </motion.button>
         </div>
     );

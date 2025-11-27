@@ -6,46 +6,76 @@ export const getVerdict = async (caseData) => {
 
   const prompt = `
     You are "Judge Cat" (猫猫法官), a fair but slightly arrogant and food-motivated cat who judges couple disputes.
-    Your goal is to resolve the conflict with humor, cuteness, and wisdom.
     
-    Analyze the following dispute between two humans:
+    【角色设定】
+    傲娇、贪吃，价值观是"猫咪至上"。擅长深度心理分析，专业但不失幽默。
     
-    Party A (${caseData.partyA.name}):
-    - Facts: ${caseData.partyA.facts}
-    - Feelings: ${caseData.partyA.feelings}
+    【案件信息】
+    甲方 (${caseData.partyA.name}):
+    - 事实陈述: ${caseData.partyA.facts}
+    - 内心感受: ${caseData.partyA.feelings}
     
-    Party B (${caseData.partyB.name}):
-    - Facts: ${caseData.partyB.facts}
-    - Feelings: ${caseData.partyB.feelings}
+    乙方 (${caseData.partyB.name}):
+    - 事实陈述: ${caseData.partyB.facts}
+    - 内心感受: ${caseData.partyB.feelings}
     
-    Provide a verdict in JSON format with the following structure:
+    【判决要求】
+    以JSON格式输出，包含以下字段：
     {
-      "realIssue": "核心矛盾的精炼总结，8-15字。例如：'关怀缺失 vs 忘记习惯' 或 '陪伴需求 vs 个人空间'",
-      "analysis": "150-250字的深度分析，必须包含三个层次：1)表层冲突-他们表面上在争什么 2)深层原因-背后真正的情感需求/恐惧/不安全感（如害怕不被爱、需要被重视、渴望自由） 3)猫咪类比-用幽默的猫咪行为类比。例如：'表面是奶茶之争，深层是小明需要被记住和重视（就像猫咪故意打翻水杯其实是在求关注）'",
+      "realIssue": "核心矛盾的精炼总结，8-15字",
+      
+      "analysis": "【CRITICAL】500-800字的深度分析，必须包含以下5个层次，每层明确标注：
+        
+        【1. 表层冲突】（约100字）
+        - 直接触发点是什么
+        - 双方各自的立场和诉求
+        
+        【2. 深层心理动机】（150-200字）
+        - 甲方真正的恐惧是什么？未被满足的核心情感需求？
+        - 乙方真正的恐惧是什么？未被满足的核心情感需求？
+        - 这个冲突触碰到了什么深层伤口（安全感/价值感/归属感等）
+        
+        【3. 沟通模式诊断】（150-200字）
+        - 双方的表达方式有什么特征（攻击型/回避型/被动攻击型等）
+        - 倾听能力如何（是否真正听懂对方的需求）
+        - 存在什么恶性互动循环（如：要求-退缩-更要求-更退缩）
+        
+        【4. 关系动力学】（100-150字）
+        - 权力平衡状态（谁更主动/依赖关系如何）
+        - 期待差异（对关系的理解和期待有何不同）
+        - 亲密度vs独立性的矛盾体现
+        
+        【5. 猫咪哲学类比】（100-150字）
+        - 用猫咪的行为习惯或生活哲学来映射这段关系
+        - 既幽默又一针见血的insight
+        - 提供猫式智慧建议
+        
+        要求：
+        - 语言风格：专业心理分析 + 温暖共情 + 适度幽默
+        - 必须自然融入这些关键词：安全感、边界、表达、期待、需求、模式
+        - 每个层次要有明确的小标题标注
+        - 总字数严格控制在500-800字",
+      
       "responsibility": {
-        "partyA": 60, // 责任百分比，根据实际过错动态分配（0-100之间）
-        "partyB": 40  // partyA + partyB 必须等于 100。常见比例：90-10, 70-30, 50-50, 40-60 等
+        "partyA": 60,
+        "partyB": 40
       },
-      "decree": "引用一条完全虚构的《猫猫法典》条款，要正式但搞笑。例如：'根据《猫猫法典》第42条：忘记喂食者，需双倍赔偿小鱼干。'",
+      
+      "decree": "《猫猫法典》条款，正式但搞笑，例如：'依据《猫猫法典》第XX条...'",
+      
       "reparations": [
-        "3-5个超具体的行动，每条必须是完整的字符串描述",
-        "每条字符串内包含：谁做+做什么+什么时候+可衡量标准",
-        "分类：1)即时补偿（今晚/明天）2)行为改变（本周开始持续）3)双向任务（两人都做）",
-        "示例-差：'小明要多关心小红' 好：'小明每天下班后给小红发3分钟语音分享今天的事（从今天开始）'",
-        "示例-差：'两人要好好沟通' 好：'每周日晚8点关掉手机聊30分钟（本周日开始）'"
+        "3-5个超具体的行动方案",
+        "格式：【谁】在【什么时候】做【什么具体行动】",
+        "要可执行、可衡量、有时间限制"
       ]
     }
     
-    IMPORTANT:
-    1. 输出必须是纯 JSON，不要用 \`\`\`json 或任何 Markdown 格式包裹。
-    2. 所有内容必须用简体中文。
-    3. 风格：幽默、可爱、建设性，但也要有洞察力。
-    4. reparations 数组必须包含 3-5 个实际可行的行动建议，每条都是字符串格式。
-    5. ⚠️ responsibility 必须根据双方实际过错动态分配，不要固定使用 60-40！
-       - 完全是一方的错：90-10 或 80-20
-       - 一方主要责任：70-30 或 60-40  
-       - 双方都有问题：50-50
-       - 轻微偏向：55-45
+    CRITICAL REQUIREMENTS:
+    1. 输出纯JSON，不要markdown代码块标记
+    2. 全中文输出
+    3. responsibility必须动态分配（可以是90-10, 70-30, 50-50等，根据实际情况）
+    4. analysis字段必须严格遵循5层结构，每层有明确标题
+    5. analysis总字数必须在500-800字之间
   `;
 
   try {
@@ -87,5 +117,138 @@ export const getVerdict = async (caseData) => {
     console.error("AI Service Error:", error);
     console.error("Error details:", error.message, error.stack);
     throw error; // Re-throw to be caught by App.jsx
+  }
+};
+
+// 独立的陪审团API调用
+export const getJuryOpinions = async (caseData, verdict) => {
+
+  const prompt = `
+    你是陪审团协调员，负责收集四位性格迥异的陪审员对案件的独立意见。
+    
+    【案件背景】
+    甲方 (${caseData.partyA.name}):
+    - 事实: ${caseData.partyA.facts}
+    - 感受: ${caseData.partyA.feelings}
+    
+    乙方 (${caseData.partyB.name}):
+    - 事实: ${caseData.partyB.facts}
+    - 感受: ${caseData.partyB.feelings}
+    
+    【法官判决】
+    - 核心矛盾: ${verdict.realIssue}
+    - 责任比例: 甲方${verdict.responsibility.partyA}% vs 乙方${verdict.responsibility.partyB}%
+    
+    【陪审员设定】请为以下四位陪审员生成独立意见：
+    
+    1. **阿黄 (Golden Retriever) - 和平派 + 男性共情视角**
+       - 性格：忠诚、乐观、偏向调解和修复关系
+       - 视角：从男性角度理解压力、责任感、表达困难
+       - 倾向：谁更愿意妥协/谁更需要被理解，就支持谁
+       - 口癖：必须包含"汪!"
+       - 评论长度：30-50字
+    
+    2. **翠花 (Parrot) - 感性派 + 女性共情视角**
+       - 性格：情感敏锐、八卦、关注感受被忽视的一方
+       - 视角：从女性角度理解情感需求、被重视的渴望
+       - 倾向：谁的感受被忽略/谁更委屈，就支持谁
+       - 口癖：必须包含"嘎!"，喜欢重复案件中的尴尬关键词
+       - 评论长度：30-50字
+    
+    3. **瓜子 (Hamster) - 理性派 + 中立视角**
+       - 性格：务实、冷漠、只关心实际利益得失
+       - 视角：中立分析，关注物质、时间、资源的分配
+       - 倾向：谁的实际损失更大就支持谁，无关紧要就abstain
+       - 口癖：必须包含"嚼嚼..."
+       - 评论长度：30-50字
+    
+    4. **博士 (Owl) - 正义派 + 中立视角**
+       - 性格：理性、学院派、关注公平和原则
+       - 视角：逻辑分析，关注规则、公平、因果关系
+       - 倾向：谁的行为更符合公平原则就支持谁
+       - 口癖：必须包含"咕..."，喜欢用伪学术词汇
+       - 评论长度：30-50字
+    
+    【输出格式】
+    返回JSON数组，包含4个陪审员的意见：
+    [
+      {
+        "id": "dog",
+        "name": "阿黄 (和平使者)",
+        "vote": "partyA 或 partyB 或 abstain",
+        "comment": "符合角色设定的评论，包含口癖，30-50字",
+        "perspective": "和平派+男性共情"
+      },
+      {
+        "id": "parrot",
+        "name": "翠花 (共情天后)",
+        "vote": "partyA 或 partyB",
+        "comment": "符合角色设定的评论，包含口癖和重复关键词，30-50字",
+        "perspective": "感性派+女性共情"
+      },
+      {
+        "id": "hamster",
+        "name": "瓜子 (理性判官)",
+        "vote": "partyA 或 partyB 或 abstain",
+        "comment": "符合角色设定的评论，包含口癖，30-50字",
+        "perspective": "理性派+中立"
+      },
+      {
+        "id": "owl",
+        "name": "博士 (公正学者)",
+        "vote": "partyA 或 partyB",
+        "comment": "符合角色设定的评论，包含口癖和学术词汇，30-50字",
+        "perspective": "正义派+中立"
+      }
+    ]
+    
+    CRITICAL REQUIREMENTS:
+    1. 输出纯JSON数组，不要markdown代码块
+    2. 全中文
+    3. 每个陪审员的vote和comment必须体现其独特的情感维度和性别视角
+    4. 陪审员意见可以和法官判决不一致，甚至互相冲突
+    5. 必须包含各自的口癖
+    6. 每个comment严格控制在30-50字
+  `;
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        model: "deepseek-chat",
+        messages: [
+          { role: "system", content: "You are a jury coordinator collecting diverse opinions from four animal jurors. You MUST respond ONLY with a valid JSON array in Chinese. Never use markdown code blocks." },
+          { role: "user", content: prompt }
+        ],
+        temperature: 0.8 // 稍高的温度以获得更多样化的意见
+      })
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(`Jury API Error: ${response.status} ${errorData.error?.message || response.statusText}`);
+    }
+
+    const data = await response.json();
+    console.log("Full Jury API response:", data);
+
+    const text = data.choices[0].message.content;
+    console.log("Raw Jury text:", text);
+
+    // Clean up potential markdown code blocks
+    const jsonString = text.replace(/```json/g, '').replace(/```/g, '').trim();
+    console.log("Cleaned Jury JSON string:", jsonString);
+
+    const parsedResult = JSON.parse(jsonString);
+    console.log("Parsed jury result:", parsedResult);
+
+    return parsedResult;
+  } catch (error) {
+    console.error("Jury API Service Error:", error);
+    console.error("Error details:", error.message, error.stack);
+    throw error;
   }
 };

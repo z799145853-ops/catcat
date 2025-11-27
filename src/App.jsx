@@ -4,7 +4,7 @@ import TheVerdict from './components/TheVerdict';
 import Restoration from './components/Restoration';
 import IntroScreen from './components/IntroScreen';
 import { AnimatePresence, motion } from 'framer-motion';
-import { getVerdict } from './services/ai';
+import { getVerdict, getJuryOpinions } from './services/ai';
 
 function App() {
   // 检查 localStorage 是否跳过开场动画
@@ -13,22 +13,38 @@ function App() {
   });
 
   const [phase, setPhase] = useState('court'); // 'court', 'loading', 'verdict', 'restoration'
+  const [loadingStage, setLoadingStage] = useState('verdict'); // 'verdict', 'jury'
   const [caseData, setCaseData] = useState(null);
   const [verdictData, setVerdictData] = useState(null);
 
   const handleCaseSubmit = async (data) => {
     setCaseData(data);
     setPhase('loading');
+    setLoadingStage('verdict'); // 第一阶段：加载主判决
 
     try {
-      // Call AI
-      const result = await getVerdict(data);
-      console.log("Verdict Result:", result); // Debug log
-      setVerdictData(result);
+      // 第一步：获取主判决
+      console.log("Step 1: Fetching main verdict...");
+      const verdict = await getVerdict(data);
+      console.log("Main Verdict Result:", verdict);
+      setVerdictData(verdict);
+
+      // 第二步：获取陪审团意见
+      setLoadingStage('jury'); // 第二阶段：加载陪审团
+      console.log("Step 2: Fetching jury opinions...");
+      const juryOpinions = await getJuryOpinions(data, verdict);
+      console.log("Jury Opinions Result:", juryOpinions);
+
+      // 将陪审团意见添加到判决数据中
+      setVerdictData(prev => ({
+        ...prev,
+        jury: juryOpinions
+      }));
+
       setPhase('verdict');
     } catch (error) {
       console.error("Submit Error:", error);
-      alert("发生错误: " + error.message);
+      alert(`发生错误 (${loadingStage === 'verdict' ? '主判决' : '陪审团'}): ` + error.message);
       setPhase('court'); // Go back to start
     }
   };
@@ -48,11 +64,15 @@ function App() {
         <h1 className="text-3xl font-bold text-cat-primary flex items-center gap-2">
           🐱 猫猫法官 <span className="text-sm text-cat-muted font-normal">Cat Judge</span>
         </h1>
-        <div className="text-sm text-cat-muted">
-          {phase === 'court' && '案件陈述中...'}
-          {phase === 'loading' && '猫猫法官正在思考...'}
-          {phase === 'verdict' && '本庭宣判'}
-          {phase === 'restoration' && '关系修复'}
+        <div className="text-cat-muted">
+          {(() => {
+            if (phase === 'court') return '案件陈述中...';
+            if (phase === 'loading' && loadingStage === 'verdict') return '猫猫法官正在思考...';
+            if (phase === 'loading' && loadingStage === 'jury') return '陪审团正在讨论...';
+            if (phase === 'verdict') return '本庭宣判';
+            if (phase === 'restoration') return '关系修复';
+            return '';
+          })()}
         </div>
       </header>
 
@@ -78,9 +98,15 @@ function App() {
               exit={{ opacity: 0 }}
               className="h-full flex flex-col items-center justify-center"
             >
-              <div className="text-6xl animate-bounce mb-4">😼</div>
-              <p className="text-xl font-bold text-cat-primary">法官正在吃罐头思考中...</p>
-              <p className="text-sm text-cat-muted">Judge Cat is thinking...</p>
+              <div className="text-6xl animate-bounce mb-4">
+                {loadingStage === 'verdict' ? '😼' : '🐾'}
+              </div>
+              <p className="text-xl font-bold text-cat-primary">
+                {loadingStage === 'verdict' ? '法官正在吃罐头思考中...' : '陪审团正在激烈讨论中...'}
+              </p>
+              <p className="text-sm text-cat-muted">
+                {loadingStage === 'verdict' ? 'Judge Cat is thinking...' : 'Jury is discussing...'}
+              </p>
             </motion.div>
           )}
 
