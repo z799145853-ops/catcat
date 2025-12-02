@@ -20,31 +20,31 @@ function App() {
   const handleCaseSubmit = async (data) => {
     setCaseData(data);
     setPhase('loading');
-    setLoadingStage('verdict'); // 第一阶段：加载主判决
+    setLoadingStage('analyzing'); // 统一加载状态
 
     try {
-      // 第一步：获取主判决
-      console.log("Step 1: Fetching main verdict...");
-      const verdict = await getVerdict(data);
-      console.log("Main Verdict Result:", verdict);
-      setVerdictData(verdict);
+      console.log("Starting parallel analysis...");
 
-      // 第二步：获取陪审团意见
-      setLoadingStage('jury'); // 第二阶段：加载陪审团
-      console.log("Step 2: Fetching jury opinions...");
-      const juryOpinions = await getJuryOpinions(data, verdict);
-      console.log("Jury Opinions Result:", juryOpinions);
+      // 并行调用法官和陪审团API
+      const [verdict, juryOpinions] = await Promise.all([
+        getVerdict(data),
+        getJuryOpinions(data)
+      ]);
 
-      // 将陪审团意见添加到判决数据中
-      setVerdictData(prev => ({
-        ...prev,
+      console.log("Verdict Result:", verdict);
+      console.log("Jury Result:", juryOpinions);
+
+      // 合并数据
+      const finalVerdict = {
+        ...verdict,
         jury: juryOpinions
-      }));
+      };
 
+      setVerdictData(finalVerdict);
       setPhase('verdict');
     } catch (error) {
       console.error("Submit Error:", error);
-      alert(`发生错误 (${loadingStage === 'verdict' ? '主判决' : '陪审团'}): ` + error.message);
+      alert(`发生错误: ` + error.message);
       setPhase('court'); // Go back to start
     }
   };
@@ -67,8 +67,7 @@ function App() {
         <div className="text-cat-muted">
           {(() => {
             if (phase === 'court') return '案件陈述中...';
-            if (phase === 'loading' && loadingStage === 'verdict') return '猫猫法官正在思考...';
-            if (phase === 'loading' && loadingStage === 'jury') return '陪审团正在讨论...';
+            if (phase === 'loading') return '全庭正在激烈辩论中...';
             if (phase === 'verdict') return '本庭宣判';
             if (phase === 'restoration') return '关系修复';
             return '';
@@ -99,13 +98,13 @@ function App() {
               className="h-full flex flex-col items-center justify-center"
             >
               <div className="text-6xl animate-bounce mb-4">
-                {loadingStage === 'verdict' ? '😼' : '🐾'}
+                😼
               </div>
               <p className="text-xl font-bold text-cat-primary">
-                {loadingStage === 'verdict' ? '法官正在吃罐头思考中...' : '陪审团正在激烈讨论中...'}
+                法官与陪审团正在同步审理中...
               </p>
               <p className="text-sm text-cat-muted">
-                {loadingStage === 'verdict' ? 'Judge Cat is thinking...' : 'Jury is discussing...'}
+                Judge & Jury are analyzing...
               </p>
             </motion.div>
           )}

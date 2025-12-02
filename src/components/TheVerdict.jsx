@@ -65,14 +65,25 @@ const TheVerdict = ({ caseData, verdictData, onAccept }) => {
                     <p className="italic text-cat-text/90 font-serif">"{verdict.decree}"</p>
                 </section>
 
-                {/* Reparations */}
+                {/* Mediation Plan (3A) */}
                 <section className="bg-white/60 p-4 rounded-xl border border-cat-secondary/30">
-                    <h3 className="text-sm font-bold text-cat-muted uppercase mb-2">强制赔偿 / Mandatory Reparations</h3>
-                    <ul className="list-disc list-inside space-y-1 text-cat-text">
-                        {verdict.reparations?.map((item, index) => (
-                            <li key={index}>{item}</li>
-                        ))}
-                    </ul>
+                    <h3 className="text-sm font-bold text-cat-muted uppercase mb-3">
+                        {verdict.mediationPlan?.title || "书记员的庭后调解方案 / Clerk's Proposal"}
+                    </h3>
+                    <div className="space-y-3">
+                        <div className="bg-blue-50 p-3 rounded-lg border border-blue-100">
+                            <h4 className="font-bold text-blue-800 text-sm mb-1">1. Action (行动)</h4>
+                            <p className="text-sm text-blue-900">{verdict.mediationPlan?.action || "无行动建议"}</p>
+                        </div>
+                        <div className="bg-purple-50 p-3 rounded-lg border border-purple-100">
+                            <h4 className="font-bold text-purple-800 text-sm mb-1">2. Awareness (认知)</h4>
+                            <p className="text-sm text-purple-900">{verdict.mediationPlan?.awareness || "无认知建议"}</p>
+                        </div>
+                        <div className="bg-green-50 p-3 rounded-lg border border-green-100">
+                            <h4 className="font-bold text-green-800 text-sm mb-1">3. Agreement (契约)</h4>
+                            <p className="text-sm text-green-900">{verdict.mediationPlan?.agreement || "无契约建议"}</p>
+                        </div>
+                    </div>
                 </section>
 
                 {/* 陪审团区域 */}
