@@ -8,7 +8,7 @@ const PORT = 3001;
 app.use(cors());
 app.use(express.json());
 
-const API_KEY = "sk-a31e289d75ce41c08a41ba92dd1f49b8"; // DeepSeek API Key
+const API_KEY = "sk-ada011bd9f3042378b0e715158cf1c19"; // DeepSeek API Key
 const TARGET_URL = "https://api.deepseek.com/v1/chat/completions";
 
 app.post('/api/chat', async (req, res) => {
