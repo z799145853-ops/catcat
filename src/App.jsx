@@ -4,7 +4,7 @@ import TheVerdict from './components/TheVerdict';
 import Restoration from './components/Restoration';
 import IntroScreen from './components/IntroScreen';
 import { AnimatePresence, motion } from 'framer-motion';
-import { getVerdict, getJuryOpinions } from './services/ai';
+import { getVerdict, getJuryOpinions } from './services/api';
 
 function App() {
   // 检查 localStorage 是否跳过开场动画
@@ -16,11 +16,13 @@ function App() {
   const [loadingStage, setLoadingStage] = useState('verdict'); // 'verdict', 'jury'
   const [caseData, setCaseData] = useState(null);
   const [verdictData, setVerdictData] = useState(null);
+  const [errorMsg, setErrorMsg] = useState(null);
 
   const handleCaseSubmit = async (data) => {
     setCaseData(data);
     setPhase('loading');
     setLoadingStage('analyzing'); // 统一加载状态
+    setErrorMsg(null);
 
     try {
       console.log("Starting parallel analysis...");
@@ -44,7 +46,7 @@ function App() {
       setPhase('verdict');
     } catch (error) {
       console.error("Submit Error:", error);
-      alert(`发生错误: ` + error.message);
+      setErrorMsg(error.message || "发生未知错误，请重试");
       setPhase('court'); // Go back to start
     }
   };
@@ -85,6 +87,11 @@ function App() {
               exit={{ opacity: 0, x: 20 }}
               className="h-full"
             >
+              {errorMsg && (
+                <div className="mb-4 p-3 bg-red-100 border border-red-300 text-red-700 rounded-lg text-sm flex items-center gap-2">
+                  <span>⚠️</span> {errorMsg}
+                </div>
+              )}
               <CourtSession onSubmit={handleCaseSubmit} />
             </motion.div>
           )}

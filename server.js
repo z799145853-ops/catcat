@@ -4,11 +4,13 @@ import cors from 'cors';
 const app = express();
 const PORT = 3001;
 
+import 'dotenv/config'; // Load .env file
+
 // Enable CORS for frontend
 app.use(cors());
 app.use(express.json());
 
-const API_KEY = "sk-ada011bd9f3042378b0e715158cf1c19"; // DeepSeek API Key
+const API_KEY = process.env.VITE_GEMINI_API_KEY; // Use key from .env
 const TARGET_URL = "https://api.deepseek.com/v1/chat/completions";
 
 app.post('/api/chat', async (req, res) => {

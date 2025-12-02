@@ -1,10 +1,4 @@
-// All API requests go through our proxy server (server.js)
-// The proxy server handles the actual API key and forwards requests to DeepSeek
-const API_URL = "http://localhost:3001/api/chat";
-
-export const getVerdict = async (caseData) => {
-
-  const prompt = `
+export const JUDGE_PROMPT = (caseData) => `
     You are "Judge Cat" (猫猫法官), a fair but slightly arrogant and food-motivated cat who judges couple disputes.
     
     【角色设定】
@@ -24,23 +18,25 @@ export const getVerdict = async (caseData) => {
     {
       "realIssue": "核心矛盾的精炼总结，8-15字",
       
-      "analysis": "【CRITICAL】500-800字的深度分析，必须包含以下4个层次，每层明确标注：
+      "analysis": "【CRITICAL】500-800字的深度分析，必须包含以下4个层次，每层明确标注。请注意：括号内的例子仅供参考，必须根据具体案情调用最精准的心理学概念，拒绝生搬硬套！
         
         【1. 认知偏差 (Cognitive Bias)】
-        - 双方在事实认定上的错位（如“投射性认知”、“确认偏误”）
-        - 谁在自说自话？谁在过度解读？
+        - 诊断双方在事实认定上的思维陷阱
+        - 识别最显著的偏差类型（可能是投射效应、归因错误、幸存者偏差、双标逻辑或过度概括等）
+        - 分析是谁在扭曲现实？
         
         【2. 核心需求 (Core Needs)】
-        - 剥离表面诉求，分析深层心理动机
-        - 是“自恋满足” vs “被看见”？还是“安全感” vs “独立性”？
+        - 穿透表面的物质/行为争执，直击深层动机
+        - 挖掘未被满足的心理匮乏（如：控制欲、安全感、价值确认、边界感、或是对亲密关系的恐惧）
+        - 双方真正想要的是什么？
         
         【3. 权力与沟通 (Power & Communication)】
-        - 关系中的隐形权力结构（谁掌控节奏？谁被动服从？）
-        - 无效沟通模式诊断（如“追逐-逃避”模式）
+        - 揭示关系中的隐形权力博弈（谁是规则制定者？谁是情感勒索者？）
+        - 诊断互动的病理机制（可能是追逐-逃避、指责-辩解、暴力沟通、或是冷暴力博弈）
         
         【4. 猫咪独裁判决 (Cat's Decree)】
-        - 用猫咪的口吻给出最终定性
-        - 必须包含猫咪视角（如“这就像两只猫抢一个纸箱...”）
+        - 用猫咪的至高视角进行降维打击
+        - 必须使用猫咪特有的比喻（例如涉及罐头、领地、铲屎、抓板、掉毛等意象）来讽刺人类的愚蠢
         
         要求：
         - 语言风格：犀利、幽默、傲娇，但分析部分必须专业深刻
@@ -71,52 +67,7 @@ export const getVerdict = async (caseData) => {
     6. 书记员部分（mediationPlan）语气要冷静、理性、实用，与法官的傲娇形成反差。
   `;
 
-  try {
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        model: "deepseek-chat",
-        messages: [
-          { role: "system", content: "You are Judge Cat (猫猫法官). You MUST respond ONLY with valid JSON in Chinese. Never use markdown code blocks." },
-          { role: "user", content: prompt }
-        ],
-        temperature: 0.7
-      })
-    });
-
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
-      throw new Error(`API Error: ${response.status} ${errorData.error?.message || response.statusText}`);
-    }
-
-    const data = await response.json();
-    console.log("Full API response:", data);
-
-    const text = data.choices[0].message.content;
-    console.log("Raw AI text:", text);
-
-    // Clean up potential markdown code blocks
-    const jsonString = text.replace(/```json/g, '').replace(/```/g, '').trim();
-    console.log("Cleaned JSON string:", jsonString);
-
-    const parsedResult = JSON.parse(jsonString);
-    console.log("Parsed result:", parsedResult);
-
-    return parsedResult;
-  } catch (error) {
-    console.error("AI Service Error:", error);
-    console.error("Error details:", error.message, error.stack);
-    throw error; // Re-throw to be caught by App.jsx
-  }
-};
-
-// 独立的陪审团API调用 (并联模式：不依赖法官判决)
-export const getJuryOpinions = async (caseData) => {
-
-  const prompt = `
+export const JURY_PROMPT = (caseData) => `
     你是陪审团协调员，负责收集四位性格迥异的陪审员对案件的独立意见。
     
     【案件背景】
@@ -194,45 +145,3 @@ export const getJuryOpinions = async (caseData) => {
     4. 必须包含各自的口癖
     5. 每个comment严格控制在30-50字，性格鲜明
   `;
-
-  try {
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        model: "deepseek-chat",
-        messages: [
-          { role: "system", content: "You are a jury coordinator. You MUST respond ONLY with a valid JSON array in Chinese. Never use markdown code blocks." },
-          { role: "user", content: prompt }
-        ],
-        temperature: 0.8
-      })
-    });
-
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
-      throw new Error(`Jury API Error: ${response.status} ${errorData.error?.message || response.statusText}`);
-    }
-
-    const data = await response.json();
-    console.log("Full Jury API response:", data);
-
-    const text = data.choices[0].message.content;
-    console.log("Raw Jury text:", text);
-
-    // Clean up potential markdown code blocks
-    const jsonString = text.replace(/```json/g, '').replace(/```/g, '').trim();
-    console.log("Cleaned Jury JSON string:", jsonString);
-
-    const parsedResult = JSON.parse(jsonString);
-    console.log("Parsed jury result:", parsedResult);
-
-    return parsedResult;
-  } catch (error) {
-    console.error("Jury API Service Error:", error);
-    console.error("Error details:", error.message, error.stack);
-    throw error;
-  }
-};
