@@ -8,14 +8,15 @@ export default {
     extend: {
       colors: {
         cat: {
-          base: '#FDF6E3', // Creamy background
-          primary: '#FF9F1C', // Orange cat color
-          secondary: '#FFBF69', // Lighter orange
-          accent: '#2EC4B6', // Teal for contrast (eyes?)
-          text: '#2B2D42', // Dark text
-          muted: '#8D99AE', // Muted text
-          danger: '#EF233C', // Red for "angry"
-          success: '#A7C957', // Green for "happy"
+          base: '#0f172a', // Deep Midnight Blue (Slate 900)
+          surface: '#1e293b', // Lighter Blue-Grey for cards (Slate 800)
+          primary: '#a855f7', // Neon Purple (Purple 500)
+          secondary: '#eab308', // Glowing Gold (Yellow 500)
+          accent: '#ec4899', // Neon Pink (Pink 500)
+          text: '#f8fafc', // Off-white (Slate 50)
+          muted: '#94a3b8', // Muted Blue-Grey (Slate 400)
+          danger: '#ef4444', // Red 500
+          success: '#22c55e', // Green 500
         }
       },
       fontFamily: {

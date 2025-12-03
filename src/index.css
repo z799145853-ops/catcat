@@ -4,6 +4,29 @@
 
 @layer base {
   body {
-    @apply bg-cat-base text-cat-text font-sans antialiased;
+    /* Deep Space Gradient */
+    @apply bg-gradient-to-br from-slate-900 via-[#0f172a] to-[#1e1b4b] text-cat-text font-sans antialiased min-h-screen selection:bg-cat-primary selection:text-white;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    /* Dark Glass: Translucent dark blue-grey with blur and light border */
+    @apply bg-cat-surface/30 backdrop-blur-md border border-white/10 shadow-2xl;
+  }
+
+  .glass-card {
+    /* Card Style: Slightly lighter glass, hover effect */
+    @apply bg-cat-surface/40 backdrop-blur-sm border border-white/5 shadow-lg hover:bg-cat-surface/60 transition-all duration-300;
+  }
+
+  .neon-text {
+    /* Neon Text Glow */
+    text-shadow: 0 0 5px theme('colors.cat.primary'), 0 0 20px theme('colors.cat.primary');
+  }
+
+  .neon-border {
+    /* Neon Border Glow */
+    box-shadow: 0 0 5px theme('colors.cat.primary'), 0 0 20px theme('colors.cat.primary');
   }
 }

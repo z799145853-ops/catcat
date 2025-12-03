@@ -61,23 +61,30 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-cat-base flex flex-col items-center justify-center p-4 font-sans text-cat-text overflow-hidden">
-      <header className="w-full max-w-4xl flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold text-cat-primary flex items-center gap-2">
-          🐱 猫猫法官 <span className="text-sm text-cat-muted font-normal">Cat Judge</span>
+    <div className="min-h-screen flex flex-col items-center justify-center p-4 overflow-hidden relative">
+      {/* Background Elements - Cyberpunk Neon */}
+      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-cat-primary/20 rounded-full blur-[100px]"></div>
+        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-cat-secondary/10 rounded-full blur-[100px]"></div>
+      </div>
+
+      <header className="w-full max-w-4xl flex justify-between items-center mb-8 z-10 relative">
+        <h1 className="text-4xl font-bold flex items-center gap-3">
+          <span className="text-4xl filter drop-shadow-[0_0_10px_rgba(168,85,247,0.8)]">🐱</span>
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-cat-primary to-cat-accent neon-text">猫猫法官 (Cat Judge)</span>
         </h1>
-        <div className="text-cat-muted">
+        <div className="text-cat-muted font-mono text-sm bg-cat-surface/50 px-3 py-1 rounded-full border border-white/5 shadow-[0_0_10px_rgba(255,255,255,0.05)]">
           {(() => {
-            if (phase === 'court') return '案件陈述中...';
-            if (phase === 'loading') return '全庭正在激烈辩论中...';
-            if (phase === 'verdict') return '本庭宣判';
-            if (phase === 'restoration') return '关系修复';
-            return '';
+            if (phase === 'court') return '状态：庭审进行中';
+            if (phase === 'loading') return '状态：正在分析案情...';
+            if (phase === 'verdict') return '状态：判决已出';
+            if (phase === 'restoration') return '状态：关系修复中';
+            return '状态：待机中';
           })()}
         </div>
       </header>
 
-      <main className="w-full max-w-4xl bg-white/50 backdrop-blur-sm rounded-3xl shadow-xl p-6 min-h-[600px] relative overflow-hidden border border-white/60">
+      <main className="w-full max-w-4xl glass-panel rounded-3xl p-6 min-h-[600px] relative overflow-hidden z-10">
         <AnimatePresence mode="wait">
           {phase === 'court' && (
             <motion.div
@@ -88,7 +95,7 @@ function App() {
               className="h-full"
             >
               {errorMsg && (
-                <div className="mb-4 p-3 bg-red-100 border border-red-300 text-red-700 rounded-lg text-sm flex items-center gap-2">
+                <div className="mb-4 p-3 bg-red-500/20 border border-red-500/50 text-red-200 rounded-lg text-sm flex items-center gap-2 backdrop-blur-sm">
                   <span>⚠️</span> {errorMsg}
                 </div>
               )}
@@ -104,14 +111,14 @@ function App() {
               exit={{ opacity: 0 }}
               className="h-full flex flex-col items-center justify-center"
             >
-              <div className="text-6xl animate-bounce mb-4">
+              <div className="text-8xl animate-bounce mb-6 filter drop-shadow-[0_0_15px_rgba(168,85,247,0.5)]">
                 😼
               </div>
-              <p className="text-xl font-bold text-cat-primary">
-                法官与陪审团正在同步审理中...
+              <p className="text-2xl font-bold text-cat-primary neon-text mb-2">
+                正在分析案情...
               </p>
-              <p className="text-sm text-cat-muted">
-                Judge & Jury are analyzing...
+              <p className="text-sm text-cat-muted font-mono">
+                法官与陪审团正在激烈讨论中
               </p>
             </motion.div>
           )}
@@ -141,8 +148,8 @@ function App() {
         </AnimatePresence>
       </main>
 
-      <footer className="mt-8 text-cat-muted text-xs text-center">
-        Powered by AI & Catnip 🐾
+      <footer className="mt-8 text-cat-muted text-xs text-center font-mono z-10 opacity-60">
+        系统 ID: CAT_JUDGE_V5.0 // 核心驱动: 猫薄荷引擎
       </footer>
     </div>
   );
