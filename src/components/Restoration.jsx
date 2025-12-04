@@ -49,31 +49,31 @@ const Restoration = ({ verdictData }) => {
                     <motion.div
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="text-6xl filter drop-shadow-[0_0_20px_rgba(236,72,153,0.8)]"
+                        className="text-6xl filter drop-shadow-md"
                     >
                         🎉💖😻
                     </motion.div>
                 </div>
             )}
 
-            <h2 className="text-2xl font-bold text-center mb-8 flex items-center justify-center gap-2">
-                <span className="filter drop-shadow-[0_0_5px_rgba(236,72,153,0.5)]">❤️</span>
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cat-accent to-cat-primary neon-text">关系修复 (Restoration)</span>
+            <h2 className="text-3xl font-bold text-center mb-8 flex items-center justify-center gap-3 text-ink font-serif">
+                <span className="filter drop-shadow-sm">❤️</span>
+                <span className="border-b-4 border-stamp/20 pb-1 text-stamp">关系修复疗程 (Restoration)</span>
             </h2>
 
             {/* Thermometer / Dashboard */}
             <div className="w-full max-w-xs mb-8 text-center relative">
-                <div className="absolute inset-0 bg-cat-primary/20 blur-xl rounded-full"></div>
-                <div className="relative w-48 h-48 mx-auto flex items-center justify-center rounded-full border-4 border-cat-base bg-cat-surface/80 shadow-[0_0_30px_rgba(168,85,247,0.3)] backdrop-blur-md">
+                <div className="relative w-48 h-48 mx-auto flex items-center justify-center rounded-full border-8 border-wood bg-paper shadow-xl">
+                    <div className="absolute inset-2 rounded-full border border-wood/20 border-dashed"></div>
                     <motion.div
-                        className={`text-5xl font-bold font-mono ${getTemperatureColor(temperature)} drop-shadow-md`}
+                        className={`text-5xl font-bold font-serif ${getTemperatureColor(temperature)}`}
                         key={temperature}
                         initial={{ scale: 0.8, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
                     >
                         {temperature}°C
                     </motion.div>
-                    <div className="absolute bottom-10 text-[10px] text-cat-muted font-mono tracking-wider">
+                    <div className="absolute bottom-10 text-[10px] text-wood/60 font-serif tracking-wider italic">
                         {getTemperatureLabel(temperature)}
                     </div>
                 </div>
@@ -81,8 +81,8 @@ const Restoration = ({ verdictData }) => {
 
             {/* Task List */}
             <div className="w-full max-w-md space-y-4">
-                <h3 className="text-xs font-bold text-cat-muted font-mono uppercase mb-2 pl-2 tracking-wider">
-                    // 修复任务 (HEALING TASKS)
+                <h3 className="text-xs font-bold text-wood font-serif uppercase mb-2 pl-2 tracking-wider border-l-4 border-wood pl-2">
+                    修复任务清单 (Healing Checklist)
                 </h3>
                 {tasks.map(task => (
                     <motion.div
@@ -90,20 +90,20 @@ const Restoration = ({ verdictData }) => {
                         layout
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className={`p-4 rounded-xl border flex items-center cursor-pointer transition-all backdrop-blur-sm ${task.completed
-                            ? 'bg-cat-success/10 border-cat-success/50 shadow-[0_0_10px_rgba(34,197,94,0.2)]'
-                            : 'bg-white/5 border-white/10 hover:bg-white/10 hover:border-cat-primary/50'
+                        className={`p-4 rounded-lg border-2 flex items-center cursor-pointer transition-all ${task.completed
+                            ? 'bg-green-50 border-green-200 shadow-inner opacity-60'
+                            : 'bg-white border-wood/20 hover:border-wood shadow-sm'
                             }`}
                         onClick={() => handleTaskToggle(task.id)}
                     >
-                        <div className={`w-6 h-6 rounded-full border-2 mr-4 flex items-center justify-center transition-colors ${task.completed ? 'bg-cat-success border-cat-success' : 'border-cat-muted/50'
+                        <div className={`w-6 h-6 rounded-md border-2 mr-4 flex items-center justify-center transition-colors ${task.completed ? 'bg-green-500 border-green-500' : 'border-wood/40'
                             }`}>
-                            {task.completed && <span className="text-white text-xs">✓</span>}
+                            {task.completed && <span className="text-white text-xs font-bold">✓</span>}
                         </div>
-                        <span className={`font-medium transition-colors ${task.completed ? 'text-cat-muted line-through' : 'text-cat-text'}`}>
+                        <span className={`font-serif font-medium transition-colors ${task.completed ? 'text-wood/50 line-through decoration-wood/30' : 'text-ink'}`}>
                             {task.text}
                         </span>
-                        <span className="ml-auto text-xs font-bold text-cat-primary font-mono">+{task.value}°C</span>
+                        <span className="ml-auto text-xs font-bold text-stamp font-serif">+{task.value}°C</span>
                     </motion.div>
                 ))}
             </div>
@@ -115,11 +115,11 @@ const Restoration = ({ verdictData }) => {
                     className="mt-auto mb-4 w-full"
                 >
                     <button
-                        className="w-full py-4 bg-gradient-to-r from-cat-accent to-cat-primary text-white rounded-2xl font-bold shadow-lg hover:shadow-[0_0_30px_rgba(236,72,153,0.6)] transition-all relative overflow-hidden group"
+                        className="w-full py-4 bg-stamp text-white rounded-xl font-bold shadow-lg hover:bg-stamp/90 transition-all relative overflow-hidden group font-serif tracking-widest border-2 border-stamp/50"
                         onClick={() => alert("关系已修复！恭喜你们！ 💖")}
                     >
                         <span className="relative z-10">✨ 确认和好 (Confirm) ✨</span>
-                        <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                        <div className="absolute inset-0 bg-black/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
                     </button>
                 </motion.div>
             )}

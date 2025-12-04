@@ -15,90 +15,95 @@ const TheVerdict = ({ caseData, verdictData, onAccept }) => {
     return (
         <div className="h-full flex flex-col overflow-y-auto pr-2 custom-scrollbar">
             <motion.div
-                initial={{ scale: 0.8, opacity: 0 }}
+                initial={{ scale: 0.9, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                transition={{ type: "spring", bounce: 0.5 }}
+                transition={{ type: "spring", bounce: 0.3 }}
                 className="text-center mb-8"
             >
-                <div className="text-7xl mb-4 filter drop-shadow-[0_0_10px_rgba(234,179,8,0.5)]">👨‍⚖️</div>
-                <h2 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cat-secondary to-cat-primary font-serif neon-text">
-                    最终判决 (Verdict)
+                <div className="text-6xl mb-4 opacity-80">⚖️</div>
+                <h2 className="text-4xl font-bold text-ink font-serif border-b-4 border-double border-wood/30 inline-block pb-2 px-8">
+                    最终判决书 (The Verdict)
                 </h2>
-                <p className="text-cat-muted text-xs font-mono tracking-[0.3em] mt-2">案件编号: {Date.now().toString().slice(-6)}</p>
+                <p className="text-wood/60 text-xs font-serif tracking-[0.2em] mt-3 italic">案件编号: {Date.now().toString().slice(-6)} // 存档</p>
             </motion.div>
 
             <div className="space-y-8 flex-1">
                 {/* Real Issue */}
-                <section className="glass-card p-6 rounded-2xl border-l-4 border-l-cat-accent">
-                    <h3 className="text-xs font-bold text-cat-accent font-mono mb-3 tracking-wider">
-                        // 核心问题分析 (CORE ISSUE)
+                <section className="paper-card p-8 bg-paper">
+                    <h3 className="text-sm font-bold text-wood font-serif mb-4 tracking-wider border-b border-wood/20 pb-2 uppercase">
+                        一、 核心问题 (Core Issue)
                     </h3>
-                    <p className="text-cat-text font-bold text-lg mb-2">{verdict.realIssue}</p>
-                    <div className="h-px w-full bg-white/10 my-3"></div>
-                    <p className="text-sm text-cat-text/80 leading-relaxed">{verdict.analysis}</p>
+                    <p className="text-ink font-bold text-xl mb-3 font-serif">{verdict.realIssue}</p>
+                    <p className="text-ink/80 leading-loose font-serif text-justify">{verdict.analysis}</p>
                 </section>
 
                 {/* Responsibility */}
-                <section className="glass-card p-6 rounded-2xl">
-                    <h3 className="text-xs font-bold text-cat-muted font-mono mb-4 tracking-wider">
-                        // 责任分配 (LIABILITY)
+                <section className="paper-card p-8 bg-paper">
+                    <h3 className="text-sm font-bold text-wood font-serif mb-6 tracking-wider border-b border-wood/20 pb-2 uppercase">
+                        二、 责任认定 (Liability)
                     </h3>
-                    <div className="relative h-12 bg-cat-base/50 rounded-full overflow-hidden flex border border-white/10 shadow-inner">
+                    <div className="relative h-16 bg-wood/10 rounded-lg overflow-hidden flex border-2 border-wood/30">
                         <motion.div
                             initial={{ width: 0 }}
                             animate={{ width: `${verdict.responsibility?.partyA || 50}%` }}
-                            transition={{ duration: 1, delay: 0.5 }}
-                            className="h-full bg-gradient-to-r from-cat-primary/80 to-cat-primary flex items-center justify-center text-white text-xs font-bold relative group"
+                            transition={{ duration: 1.5, ease: "easeInOut" }}
+                            className="h-full bg-wood flex items-center justify-center text-paper text-sm font-bold relative border-r-2 border-white/20"
                         >
-                            <span className="z-10 drop-shadow-md">{caseData?.partyA?.name || '甲方'} {verdict.responsibility?.partyA || 50}%</span>
-                            <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
+                            <span className="z-10 font-serif tracking-wide">{caseData?.partyA?.name || '甲方'} {verdict.responsibility?.partyA || 50}%</span>
                         </motion.div>
                         <motion.div
                             initial={{ width: 0 }}
                             animate={{ width: `${verdict.responsibility?.partyB || 50}%` }}
-                            transition={{ duration: 1, delay: 0.5 }}
-                            className="h-full bg-gradient-to-r from-cat-secondary to-cat-secondary/80 flex items-center justify-center text-white text-xs font-bold relative group"
+                            transition={{ duration: 1.5, ease: "easeInOut" }}
+                            className="h-full bg-stamp/80 flex items-center justify-center text-white text-sm font-bold relative"
                         >
-                            <span className="z-10 drop-shadow-md text-cat-base">{caseData?.partyB?.name || '乙方'} {verdict.responsibility?.partyB || 50}%</span>
-                            <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
+                            <span className="z-10 font-serif tracking-wide">{caseData?.partyB?.name || '乙方'} {verdict.responsibility?.partyB || 50}%</span>
                         </motion.div>
                     </div>
                 </section>
 
-                {/* Decree */}
-                <section className="relative p-8 rounded-2xl border-2 border-cat-secondary/60 bg-cat-secondary/5 backdrop-blur-sm shadow-[0_0_30px_rgba(234,179,8,0.1)]">
-                    <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-cat-secondary text-cat-base px-4 py-1 text-sm font-bold rounded-full shadow-lg border border-white/20 flex items-center gap-2">
-                        <span>📜</span> 法官判词
+                {/* Decree - The Stamp Area */}
+                <section className="relative p-10 rounded-xl border-4 border-wood/20 bg-paper shadow-inner mx-4">
+                    <div className="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-wood text-paper px-6 py-2 text-sm font-bold rounded-full shadow-md border-2 border-paper flex items-center gap-2 font-serif">
+                        <span>📜</span> 法官判词 (Decree)
                     </div>
-                    <p className="italic text-cat-text font-serif text-xl text-center leading-relaxed neon-text">
+                    <p className="italic text-ink font-serif text-2xl text-center leading-loose py-4">
                         "{verdict.decree}"
                     </p>
-                    <div className="absolute bottom-4 right-4 opacity-20 text-4xl rotate-[-15deg]">🐾</div>
+                    {/* Animated Stamp */}
+                    <motion.div
+                        initial={{ scale: 2, opacity: 0, rotate: 0 }}
+                        animate={{ scale: 1, opacity: 1, rotate: -12 }}
+                        transition={{ delay: 1, type: "spring", bounce: 0.5 }}
+                        className="absolute bottom-4 right-8 stamp-text"
+                    >
+                        本庭宣判
+                    </motion.div>
                 </section>
 
                 {/* Mediation Plan (3A) */}
-                <section className="glass-card p-6 rounded-2xl">
-                    <h3 className="text-xs font-bold text-cat-muted font-mono mb-4 tracking-wider">
-                        // 3A 调解方案 (MEDIATION)
+                <section className="paper-card p-8 bg-paper">
+                    <h3 className="text-sm font-bold text-wood font-serif mb-6 tracking-wider border-b border-wood/20 pb-2 uppercase">
+                        三、 调解方案 (Mediation Plan)
                     </h3>
-                    <div className="space-y-4">
-                        <div className="p-4 rounded-xl border border-blue-500/30 bg-blue-500/5 hover:bg-blue-500/10 transition-colors">
-                            <h4 className="font-bold text-blue-400 text-sm mb-2 flex items-center gap-2">
-                                <span className="w-2 h-2 rounded-full bg-blue-400"></span> 1. 行动 (ACTION)
+                    <div className="space-y-6">
+                        <div className="p-4 rounded-lg border-l-4 border-wood bg-wood/5">
+                            <h4 className="font-bold text-wood text-lg mb-2 font-serif">
+                                1. 行动 (Action)
                             </h4>
-                            <p className="text-sm text-cat-text/90 pl-4 border-l border-blue-500/20">{verdict.mediationPlan?.action || "无需行动。"}</p>
+                            <p className="text-ink/90 font-serif leading-relaxed">{verdict.mediationPlan?.action || "无需行动。"}</p>
                         </div>
-                        <div className="p-4 rounded-xl border border-purple-500/30 bg-purple-500/5 hover:bg-purple-500/10 transition-colors">
-                            <h4 className="font-bold text-purple-400 text-sm mb-2 flex items-center gap-2">
-                                <span className="w-2 h-2 rounded-full bg-purple-400"></span> 2. 认知 (AWARENESS)
+                        <div className="p-4 rounded-lg border-l-4 border-ink bg-ink/5">
+                            <h4 className="font-bold text-ink text-lg mb-2 font-serif">
+                                2. 认知 (Awareness)
                             </h4>
-                            <p className="text-sm text-cat-text/90 pl-4 border-l border-purple-500/20">{verdict.mediationPlan?.awareness || "无需额外认知。"}</p>
+                            <p className="text-ink/90 font-serif leading-relaxed">{verdict.mediationPlan?.awareness || "无需额外认知。"}</p>
                         </div>
-                        <div className="p-4 rounded-xl border border-green-500/30 bg-green-500/5 hover:bg-green-500/10 transition-colors">
-                            <h4 className="font-bold text-green-400 text-sm mb-2 flex items-center gap-2">
-                                <span className="w-2 h-2 rounded-full bg-green-400"></span> 3. 契约 (AGREEMENT)
+                        <div className="p-4 rounded-lg border-l-4 border-stamp bg-stamp/5">
+                            <h4 className="font-bold text-stamp text-lg mb-2 font-serif">
+                                3. 契约 (Agreement)
                             </h4>
-                            <p className="text-sm text-cat-text/90 pl-4 border-l border-green-500/20">{verdict.mediationPlan?.agreement || "无需签署契约。"}</p>
+                            <p className="text-ink/90 font-serif leading-relaxed">{verdict.mediationPlan?.agreement || "无需签署契约。"}</p>
                         </div>
                     </div>
                 </section>
@@ -113,15 +118,15 @@ const TheVerdict = ({ caseData, verdictData, onAccept }) => {
 
             {/* Accept Button */}
             <motion.button
-                whileHover={{ scale: 1.02, boxShadow: "0 0 20px rgba(34,197,94,0.4)" }}
+                whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={onAccept}
-                className="w-full py-4 bg-gradient-to-r from-cat-success to-emerald-600 text-white rounded-2xl font-bold text-lg shadow-lg mt-8 border border-white/20 relative overflow-hidden group"
+                className="w-full py-5 bg-stamp text-white rounded-xl font-bold text-xl shadow-lg mt-10 border-2 border-stamp/50 relative overflow-hidden group font-serif tracking-widest"
             >
-                <span className="relative z-10 flex items-center justify-center gap-2">
+                <span className="relative z-10 flex items-center justify-center gap-3">
                     🤝 接受判决并开始修复
                 </span>
-                <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                <div className="absolute inset-0 bg-black/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
             </motion.button>
         </div>
     );

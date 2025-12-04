@@ -1,32 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Nunito:wght@400;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   body {
-    /* Deep Space Gradient */
-    @apply bg-gradient-to-br from-slate-900 via-[#0f172a] to-[#1e1b4b] text-cat-text font-sans antialiased min-h-screen selection:bg-cat-primary selection:text-white;
+    /* Cozy Cafe Theme: Paper background with Ink text */
+    @apply bg-paper text-ink font-sans antialiased min-h-screen selection:bg-wood selection:text-white;
+    background-image: theme('backgroundImage.noise');
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif;
   }
 }
 
 @layer components {
-  .glass-panel {
-    /* Dark Glass: Translucent dark blue-grey with blur and light border */
-    @apply bg-cat-surface/30 backdrop-blur-md border border-white/10 shadow-2xl;
+  .paper-card {
+    /* Paper Card: Slight shadow, rounded, paper texture */
+    @apply bg-white/80 backdrop-blur-sm border-2 border-wood/20 shadow-lg rounded-xl relative overflow-hidden;
   }
 
-  .glass-card {
-    /* Card Style: Slightly lighter glass, hover effect */
-    @apply bg-cat-surface/40 backdrop-blur-sm border border-white/5 shadow-lg hover:bg-cat-surface/60 transition-all duration-300;
+  .wood-panel {
+    /* Wood Panel: Darker, solid look */
+    @apply bg-wood text-white shadow-xl rounded-xl border-4 border-wood/50;
   }
 
-  .neon-text {
-    /* Neon Text Glow */
-    text-shadow: 0 0 5px theme('colors.cat.primary'), 0 0 20px theme('colors.cat.primary');
+  .stamp-text {
+    /* Stamp Effect */
+    @apply font-serif font-bold text-stamp uppercase tracking-widest border-4 border-stamp px-4 py-1 rounded-lg opacity-80 mix-blend-multiply transform -rotate-12;
   }
 
-  .neon-border {
-    /* Neon Border Glow */
-    box-shadow: 0 0 5px theme('colors.cat.primary'), 0 0 20px theme('colors.cat.primary');
+  .input-paper {
+    /* Lined Paper Input */
+    @apply bg-white border-b-2 border-wood/30 focus:border-wood outline-none transition-colors duration-300 font-serif text-lg leading-loose;
+    background-image: linear-gradient(transparent 95%, #e5e7eb 95%);
+    background-size: 100% 2rem;
+    line-height: 2rem;
   }
 }

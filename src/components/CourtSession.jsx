@@ -11,15 +11,15 @@ const CourtSession = ({ onSubmit }) => {
     };
 
     const InputGroup = ({ label, value, onChange, placeholder, isTextArea = false }) => (
-        <div className="group">
-            <label className="block text-xs font-mono text-cat-primary mb-1 opacity-70 group-focus-within:opacity-100 transition-opacity">
+        <div className="group mb-4">
+            <label className="block text-sm font-bold text-wood mb-2 group-focus-within:text-stamp transition-colors font-serif">
                 {label}
             </label>
             {isTextArea ? (
                 <textarea
                     value={value}
                     onChange={onChange}
-                    className="w-full px-4 py-3 rounded-xl bg-cat-base/40 border border-cat-primary/20 text-cat-text placeholder-cat-muted/50 focus:outline-none focus:border-cat-primary focus:shadow-[0_0_15px_rgba(168,85,247,0.2)] transition-all min-h-[100px] resize-none backdrop-blur-sm"
+                    className="w-full input-paper min-h-[120px] resize-none p-2 bg-transparent"
                     placeholder={placeholder}
                     required
                 />
@@ -28,7 +28,7 @@ const CourtSession = ({ onSubmit }) => {
                     type="text"
                     value={value}
                     onChange={onChange}
-                    className="w-full px-4 py-3 rounded-xl bg-cat-base/40 border border-cat-primary/20 text-cat-text placeholder-cat-muted/50 focus:outline-none focus:border-cat-primary focus:shadow-[0_0_15px_rgba(168,85,247,0.2)] transition-all backdrop-blur-sm"
+                    className="w-full input-paper p-2 bg-transparent"
                     placeholder={placeholder}
                     required
                 />
@@ -38,45 +38,45 @@ const CourtSession = ({ onSubmit }) => {
 
     return (
         <div className="h-full flex flex-col">
-            <h2 className="text-2xl font-bold text-center mb-6 flex items-center justify-center gap-2">
-                <span className="filter drop-shadow-[0_0_5px_rgba(168,85,247,0.5)]">🏛️</span>
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cat-primary to-cat-accent neon-text">庭审开始 (Court Session)</span>
+            <h2 className="text-3xl font-bold text-center mb-8 flex items-center justify-center gap-3 text-ink font-serif">
+                <span className="text-3xl filter drop-shadow-sm">⚖️</span>
+                <span className="border-b-4 border-wood/20 pb-1">庭审开庭 (Court Session)</span>
             </h2>
 
-            <form onSubmit={handleSubmit} className="flex-1 flex flex-col gap-6 overflow-y-auto pr-2 custom-scrollbar">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <form onSubmit={handleSubmit} className="flex-1 flex flex-col gap-8 overflow-y-auto pr-2 custom-scrollbar">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     {/* Party A */}
                     <motion.div
-                        initial={{ x: -50, opacity: 0 }}
+                        initial={{ x: -20, opacity: 0 }}
                         animate={{ x: 0, opacity: 1 }}
                         transition={{ delay: 0.1 }}
-                        className="glass-card p-5 rounded-2xl border-l-4 border-l-cat-primary"
+                        className="paper-card p-6 border-t-4 border-t-wood"
                     >
-                        <h3 className="text-lg font-bold text-cat-text mb-4 flex items-center gap-2">
-                            <div className="w-8 h-8 rounded-lg bg-cat-primary/20 flex items-center justify-center text-cat-primary border border-cat-primary/50">
+                        <h3 className="text-xl font-bold text-ink mb-6 flex items-center gap-3 border-b border-wood/10 pb-2">
+                            <div className="w-8 h-8 rounded-full bg-wood text-white flex items-center justify-center font-serif">
                                 A
                             </div>
-                            <span>原告 (Party A)</span>
+                            <span className="font-serif">原告陈述 (Plaintiff)</span>
                         </h3>
-                        <div className="space-y-4">
+                        <div className="space-y-2">
                             <InputGroup
-                                label="姓名 / 昵称"
+                                label="姓名 (Name)"
                                 value={partyA.name}
                                 onChange={(e) => setPartyA({ ...partyA, name: e.target.value })}
-                                placeholder="例如：劳拉"
+                                placeholder="请签署您的姓名..."
                             />
                             <InputGroup
-                                label="事件描述"
+                                label="事件经过 (The Incident)"
                                 value={partyA.facts}
                                 onChange={(e) => setPartyA({ ...partyA, facts: e.target.value })}
-                                placeholder="发生了什么事..."
+                                placeholder="请详细描述发生了什么..."
                                 isTextArea
                             />
                             <InputGroup
-                                label="心情状态"
+                                label="心情诉求 (Feelings)"
                                 value={partyA.feelings}
                                 onChange={(e) => setPartyA({ ...partyA, feelings: e.target.value })}
-                                placeholder="你现在的感受如何？"
+                                placeholder="您现在的感受是..."
                                 isTextArea
                             />
                         </div>
@@ -84,36 +84,36 @@ const CourtSession = ({ onSubmit }) => {
 
                     {/* Party B */}
                     <motion.div
-                        initial={{ x: 50, opacity: 0 }}
+                        initial={{ x: 20, opacity: 0 }}
                         animate={{ x: 0, opacity: 1 }}
                         transition={{ delay: 0.2 }}
-                        className="glass-card p-5 rounded-2xl border-l-4 border-l-cat-secondary"
+                        className="paper-card p-6 border-t-4 border-t-stamp"
                     >
-                        <h3 className="text-lg font-bold text-cat-text mb-4 flex items-center gap-2">
-                            <div className="w-8 h-8 rounded-lg bg-cat-secondary/20 flex items-center justify-center text-cat-secondary border border-cat-secondary/50">
+                        <h3 className="text-xl font-bold text-ink mb-6 flex items-center gap-3 border-b border-wood/10 pb-2">
+                            <div className="w-8 h-8 rounded-full bg-stamp text-white flex items-center justify-center font-serif">
                                 B
                             </div>
-                            <span>被告 (Party B)</span>
+                            <span className="font-serif">被告陈述 (Defendant)</span>
                         </h3>
-                        <div className="space-y-4">
+                        <div className="space-y-2">
                             <InputGroup
-                                label="姓名 / 昵称"
+                                label="姓名 (Name)"
                                 value={partyB.name}
                                 onChange={(e) => setPartyB({ ...partyB, name: e.target.value })}
-                                placeholder="例如：尼克"
+                                placeholder="请签署您的姓名..."
                             />
                             <InputGroup
-                                label="事件描述"
+                                label="事件经过 (The Incident)"
                                 value={partyB.facts}
                                 onChange={(e) => setPartyB({ ...partyB, facts: e.target.value })}
-                                placeholder="发生了什么事..."
+                                placeholder="请详细描述发生了什么..."
                                 isTextArea
                             />
                             <InputGroup
-                                label="心情状态"
+                                label="心情诉求 (Feelings)"
                                 value={partyB.feelings}
                                 onChange={(e) => setPartyB({ ...partyB, feelings: e.target.value })}
-                                placeholder="你现在的感受如何？"
+                                placeholder="您现在的感受是..."
                                 isTextArea
                             />
                         </div>
@@ -121,15 +121,15 @@ const CourtSession = ({ onSubmit }) => {
                 </div>
 
                 <motion.button
-                    whileHover={{ scale: 1.02, boxShadow: "0 0 20px rgba(168,85,247,0.4)" }}
+                    whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     type="submit"
-                    className="w-full py-4 bg-gradient-to-r from-cat-primary to-cat-accent text-white rounded-2xl font-bold text-lg shadow-lg mt-auto border border-white/20 relative overflow-hidden group"
+                    className="w-full py-4 bg-wood text-white rounded-xl font-bold text-xl shadow-lg mt-auto border-2 border-wood/50 relative overflow-hidden group font-serif tracking-widest"
                 >
-                    <span className="relative z-10 flex items-center justify-center gap-2">
-                        ⚖️ 提交案件给猫猫法官
+                    <span className="relative z-10 flex items-center justify-center gap-3">
+                        🐾 呈交案件 (Submit Case)
                     </span>
-                    <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                    <div className="absolute inset-0 bg-black/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
                 </motion.button>
             </form>
         </div>
